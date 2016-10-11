@@ -5,5 +5,3 @@ Elements in ELSET are loaded to algorithm domains only if their numbers are list
 Centers of gravity of 2d elements ignore shell offset. It does not change mesh but influences  filtering during optimization.
 
 If loaded elements are in the optimization domain, they might be completely removed.
-
-Currently output mesh in the .frd format is not possible to open in the cgx.
