@@ -23,6 +23,8 @@ The block of code for the domain variables is copied to define second domain. It
 Ongoing result saving is driven by `save_iteration_meshes = 10` which will enable to visualize every 10th iteration mesh.
 # Running and postprocessing
 Run the file beso_main in your working directory (same as set in configuration file). Files beso_lib and beso_conf should be also in this directory. At the end you should get graphs (stresses_and_volume.png) which show the history of volume in optimization domain, mean stress in optimization domain and maximal stresses in all defined domains.
+
+Progress of the computation is also saved into the log file (user can easily take accurate results from there).
 ![stresses_and_volume.png](https://github.com/fandaL/beso/blob/master/wiki_figures/ex1_stresses_and_volume.png)
 
 Smooth lines of the maximal stresses and the mean stress during first 40 iterations show a fluent convergation. Increase in them is typical, because material is removed. If the optimization is finished successfully, you can drug and drop generated .frd file with resulting mesh (only a mesh without stresses) to import it back into the FreeCAD.
