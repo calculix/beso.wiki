@@ -11,7 +11,7 @@ Volume of the optimization domain(s) is removed until the goal volume (fragment 
 
 Each domain can have prescribed maximal allowable stress. If this stress is achieved, current volume is frozen.
 
-Optimization can take into account all volume and shell CalculiX element types (**S3**, CPS3, CPE3, CAX3, **S6**, CPS6, CPE6, CAX6, **S4**, S4R, CPS4, CPS4R, CPE4, CPE4R, CAX4, CAX4R, **S8**, S8R, CPS8, CPS8R, CPE8, CPE8R, CAX8, CAX8R, **C3D4**, **C3D10**, **C3D8**, C3D8R, C3D8I, **C3D20**, C3D20R, C3D20RI, **C3D6**, **C3D15**)..inp file can contain also other types; beam elements will not be included in optimization (element removing), but CalculiX solver recognise them as usual. Centers of gravity and volume of 2nd order elements are, in the current version, computed in the same way as for 1st order elements, which leads to certain error. 
+Optimization can take into account volume and shell CalculiX element types (**S3**, **S6**, **S4**, S4R, **S8**, S8R, **C3D4**, **C3D10**, **C3D8**, C3D8R, C3D8I, **C3D20**, C3D20R, C3D20RI, **C3D6**, **C3D15**)..inp file can contain also other types; beam elements will not be included in optimization (element removing), but CalculiX solver recognise them as usual. Centers of gravity and volume of 2nd order elements are, in the current version, computed in the same way as for 1st order elements, which leads to certain error. 
 
 It is possible to define different materials for optimization domains, but these materials must be isotropic linear elastic.
 
