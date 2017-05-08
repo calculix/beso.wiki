@@ -5,10 +5,10 @@ Prerequisites:
 * Basic knowledge of FreeCAD FEM workbench or other preprocessing software for CalculiX
 
 First step is to prepare common CalculiX analysis and put CalculiX input file into your working directory (special folder for each optimization model) together with files from GitHub (_beso_main.py, beso_conf.py, beso_lib.py, beso_separate.py, beso_filters.py_). You can use native [CalculiX](http://dhondt.de/) pre/postprocessor GraphiX, or you can create a mesh in [Salome](http://salome-platform.org/) or [GMSH](http://gmsh.info/) and use [CalculiX Launcher](http://calculixforwin.blogspot.cz/2015/05/calculix-launcher.html) or [PrePoMax](http://lace.fs.uni-mb.si/wordpress/borovinsek/?page_id=41) for preprocessing. Perhaps easiest way for the beginning is to use FreeCAD, which contains CalculiX solver, GMSH mesher and has basic pre/postprocessing capabilities which are user friendly.
-![ex1_schema.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_schema.png)
+![schema.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/schema.png)
 
 # Preparing common analysis in FreeCAD
-I used FreeCAD 0.17.10993 to crate [ex1_freecad_input.FCStd](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_freecad_input.FCStd). Geometry was made simply as one rectangular plane object.
+I used FreeCAD 0.17.10993. Geometry was made simply as one rectangular plane object.
 
 Boundary conditions were applied on geometry: left edge is in the symmetry plane, constrained in x and z direction, right bottom corner is simply supported constrained in y and z direction, force 100 N is applied on the top left corner (which is imagine the middle of whole beam).
 
@@ -20,6 +20,7 @@ Finally 1 mm size 1st order quad mesh was generated with those parameters:
 `Element order = 1st`  
 `Recombine = True`
 
+FreeCAD file [freecad_input.FCStd](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/freecad_input.FCStd) and generated input file [Plane_mesh.inp](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/Plane_mesh.inp)
 
 # Optimization settings – for achieving goal mass
 After you generated CalculiX .inp input file (e.g. in FreeCAD as explained above) you can check if it runs correctly (to prevent searching for mistake in optimization settings instead of in the original input file).
@@ -119,27 +120,27 @@ Initial settings, several useful values, warning or error messages are printed i
 
 See mass being removed from initial “solid” state. Goal mass was achieved in the iteration 45. Since we set domain_density to 1 for “solid” material, mass is in fact in volume units.
 
-![ex1_Mass.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_Mass.png)
+![Mass.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/Mass.png)
 
 Check number of violated elements (elements with stress higher then allowable). In our case there was still 0 for both domains.
 
-![ex1_FI_violated.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_violated.png)
+![FI_violated.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/FI_violated.png)
 
 FI_mean is mean failure index which inform how efficiently is material used, it increases when elements are removed since they are more loaded. FI_mean ended on value slightly more than 0.11 which means that average element stress is still far from allowable (from this point of view structure has still potential to be lighter or can be loaded more). By optimization code FI_mean is used to automatically recognise converged results if relative change in the last 5 iterations in FI_mean is less than prescribed tolerance (e.g. 0.001) which was in the iteration 71 together with achieving automatic limit number of iterations.
 
-![ex1_FI_mean.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_mean.png)
+![FI_mean.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/FI_mean.png)
 
 FI_max which is maximal failure index (= actual stress divided by allowable stress) inform about extremes in the model. Our model is loaded at 1 node and simple support is also at 1 node and failure index is still under 1 (no element is failing). Visible peak is caused probably by disconnecting some mesh links (see figure below for iteration 41 and 51).
 
-![ex1_FI_max.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_max.png)
+![FI_max.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/FI_max.png)
 
 Resulting mesh is in the Fusion_Mesh_res_mesh1.inp for “solid” material (which is state 1), “void” elements (elements of state 0) are stored in Fusion_Mesh_res_mesh0.inp. You can drag-and-drop first file to FreeCAD and see the mesh or read it in other postprocessor.
 
-![ex1_resulting_mesh.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_resulting_mesh.png)
+![resulting_mesh.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/resulting_mesh.png)
 
 Since we set optimization to save each 10th iteration we can check also those resulting meshes (file11_res_mesh1.inp, file21_res_mesh1.inp,…).
 
-![ex1_mesh_changes.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_mesh_changes.png)
+![mesh_changes.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/mesh_changes.png)
 
 For those iterations you can also read other other outputs for the whole model (file010.frd and file010.dat, …) which were requested by initial inp file.
 
