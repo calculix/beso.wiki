@@ -118,18 +118,23 @@ Note that FreeCAD will freeze without sequential reporting until whole optimizat
 Initial settings, several useful values, warning or error messages are printed into _analysis_name.log_ You can look there during running optimization. When optimization is finished values from log file are plotted and saved as png files to the working directory.
 
 See mass being removed from initial “solid” state. Goal mass was achieved in the iteration 45. Since we set domain_density to 1 for “solid” material, mass is in fact in volume units.
-![ex1_Mass.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_mass.png)
+
+![ex1_Mass.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_Mass.png)
 
 Check number of violated elements (elements with stress higher then allowable). In our case there was still 0 for both domains.
+
 ![ex1_FI_violated.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_violated.png)
 
 FI_mean is mean failure index which inform how efficiently is material used, it increases when elements are removed since they are more loaded. FI_mean ended on value slightly more than 0.11 which means that average element stress is still far from allowable (from this point of view structure has still potential to be lighter or can be loaded more). By optimization code FI_mean is used to automatically recognise converged results if relative change in the last 5 iterations in FI_mean is less than prescribed tolerance (e.g. 0.001) which was in the iteration 71 together with achieving automatic limit number of iterations.
+
 ![ex1_FI_mean.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_mean.png)
 
-FI_max which is maximal failure index (= actual stress divided by allowable stress) inform about extremes in the model. Our model is loaded at 1 node and simple support is also at 1 node and failure index is still under 1 (no element is failing)
+FI_max which is maximal failure index (= actual stress divided by allowable stress) inform about extremes in the model. Our model is loaded at 1 node and simple support is also at 1 node and failure index is still under 1 (no element is failing). Visible peak is caused probably by disconnecting some mesh links (see figure below for iteration 41 and 51)
+
 ![ex1_FI_max.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_max.png)
 
 Resulting mesh is in the Fusion_Mesh_res_mesh1.inp for “solid” material (which is state 1), “void” elements (elements of state 0) are stored in Fusion_Mesh_res_mesh0.inp. You can drag-and-drop first file to FreeCAD and see the mesh or read it in other postprocessor.
+
 ![ex1_resulting_mesh.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_resulting_mesh.png)
 
 Since we set optimization to save each 10th iteration we can check also those resulting meshes (file11_res_mesh1.inp, file21_res_mesh1.inp,…)
