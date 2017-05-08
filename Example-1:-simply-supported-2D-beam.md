@@ -1,4 +1,4 @@
-This 2D example demonstrates basic work with the code, especially how to configure basic input parameters, run optimization and display results. For simplicity and low computational costs, only 2D case is modelled and with symmetrical boundary conditions on the left side
+This 2D example demonstrates basic work with the code, especially how to configure basic input parameters, run optimization and display results. For simplicity and low computational costs, only 2D case is modelled and with symmetrical boundary conditions on the left side.
 
 Prerequisites:
 * Basic knowledge of finite element method
@@ -129,7 +129,7 @@ FI_mean is mean failure index which inform how efficiently is material used, it 
 
 ![ex1_FI_mean.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_mean.png)
 
-FI_max which is maximal failure index (= actual stress divided by allowable stress) inform about extremes in the model. Our model is loaded at 1 node and simple support is also at 1 node and failure index is still under 1 (no element is failing). Visible peak is caused probably by disconnecting some mesh links (see figure below for iteration 41 and 51)
+FI_max which is maximal failure index (= actual stress divided by allowable stress) inform about extremes in the model. Our model is loaded at 1 node and simple support is also at 1 node and failure index is still under 1 (no element is failing). Visible peak is caused probably by disconnecting some mesh links (see figure below for iteration 41 and 51).
 
 ![ex1_FI_max.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_FI_max.png)
 
@@ -137,7 +137,7 @@ Resulting mesh is in the Fusion_Mesh_res_mesh1.inp for “solid” material (whi
 
 ![ex1_resulting_mesh.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_resulting_mesh.png)
 
-Since we set optimization to save each 10th iteration we can check also those resulting meshes (file11_res_mesh1.inp, file21_res_mesh1.inp,…)
+Since we set optimization to save each 10th iteration we can check also those resulting meshes (file11_res_mesh1.inp, file21_res_mesh1.inp,…).
 
 ![ex1_mesh_changes.png](https://github.com/fandaL/beso/blob/master/wiki_files/ex1_mesh_changes.png)
 
