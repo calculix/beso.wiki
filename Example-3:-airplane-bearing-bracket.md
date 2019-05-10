@@ -84,6 +84,8 @@ The file resulting_states.vtk can be used to display element states through iter
 
 ![results-fine_mesh.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_3/results-fine_mesh.png)
 
-Resulting files from separate iterations, e.g. file073.vtk can be used to display failure criteria from within the 73rd iteration and can be used for initial smoothing in Paraview by Clip filter with Clip type set to Scalar on elemet_states_averaged_at_nodes scalars with value 0.5. Then when Tetrahedralize filter is used, the mesh can be exported to the vrml (File / Export Scene), opened e.g. in GMSH and exported as stl, since I have not found straight way to export stl from Paraview. However, I got mesh which further needed to be repaired and the design is not fully satisfactory since only bolts on one side are attached.
+Resulting files from separate iterations, e.g. file073.vtk can be used to display failure criteria from within the 73rd iteration and can be used for initial smoothing in Paraview by Clip filter with Clip type set to Scalar on elemet_states_averaged_at_nodes scalars with value 0.5. Then when Excract Surface filter and Triangulate filter are used, the mesh can be exported to the stl (File / Save Data). However, I got the mesh which further needed to be repaired and the design is not fully satisfactory since only bolts on one side are attached.
 
 ![results-initial_smooth.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_3/results-initial_smooth.png)
+
+Preprocessing files and output files for rough mesh are in the [work_files.zip](https://github.com/fandaL/beso/tree/master/wiki_files/example_3)
