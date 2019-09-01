@@ -5,6 +5,7 @@ Prerequisites:
 * Basic knowledge of FreeCAD FEM workbench or other preprocessing software for CalculiX
 
 First step is to prepare common CalculiX analysis and put CalculiX input file into your working directory (special folder for each optimization model) together with files from GitHub (_beso_main.py, beso_conf.py, beso_lib.py, beso_separate.py, beso_filters.py_). You can use native [CalculiX](http://dhondt.de/) pre/postprocessor GraphiX, or you can create a mesh in [Salome](http://salome-platform.org/) or [GMSH](http://gmsh.info/) and use [CalculiX Launcher](http://calculixforwin.blogspot.cz/2015/05/calculix-launcher.html) or [PrePoMax](http://lace.fs.uni-mb.si/wordpress/borovinsek/?page_id=41) for preprocessing. Perhaps easiest way for the beginning is to use [FreeCAD](https://freecadweb.org/), which contains CalculiX solver, GMSH mesher and has basic pre/postprocessing capabilities which are user friendly.
+
 ![schema.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_1/schema.png)
 
 # Preparing common analysis in FreeCAD
@@ -59,14 +60,11 @@ There are more ways to run optimization:
 
 2. Use Python console, e.g. QtConsole from Jupyther where I run commands:  
 `cd d:\tmp\myworkdirectory`  
-`import beso_main`  
+`run beso_main`  
 Console prints optimization messages and python errors, but not CalculiX reports.
 
-3. If you don't want care about installing python you can run _beso_main.py_ from FreeCAD since it has python console included. On Windows I used:  
-`import os, sys`  
-`os.chwd(“d:\\tmp\\myworkdirectory\\”)`  
-`sys.path.append(os.getcwd())`  
-`import beso_main`  
+3. If you don't want care about installing python you can run _beso_main.py_ as ordinary macro in FreeCAD. In this case python files should be placed in FreeCAD macro directory and beso_conf.py need to contain path to the direcory where calculix file is located, e.g.  
+`path = "d:\\tmp\\myworkdirectory\\"`  
 Note that FreeCAD will freeze without sequential reporting until whole optimization is done.
 
 # Viewing results
