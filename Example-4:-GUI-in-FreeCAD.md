@@ -28,4 +28,4 @@ Open `beso_fc_gui.py` as a macro and follow the steps:
 
 ![threshold_filter.png](https://github.com/fandaL/beso/blob/master/wiki_files/example_4/threshold_filter.png)
 
-To be able to use other functionality, labels in the GUI should be helpful. Other settings (more or less experimental) need editing of the `beso_conf.py` file.
+To be able to use other functionality, tooltips in the GUI should be helpful. Other settings (more or less experimental) need editing of the `beso_conf.py` file.
