@@ -2,7 +2,7 @@ Gui for FreeCAD aims to simplify basic settings of the optimization.
 
 # Installation and launching
 
-FreeCAD 0.19 or 0.18, both with python 3, are required. Copy [python files](https://github.com/fandaL/beso) to your FreeCAD macro directory. Open FreeCAD file with your analysis and run `beso_fc_gui.py` as a macro.
+FreeCAD 0.18 or newer (with python 3) is required. Copy [python files](https://github.com/fandaL/beso) to your FreeCAD macro directory. Open FreeCAD file with your analysis and run `beso_fc_gui.py` as a macro.
 
 # Example 1
 
