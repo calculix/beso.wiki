@@ -1,3 +1,5 @@
+_**Update note:** The example contains older approach to configure the optimization by hand. For the beginning, it is recommended to start with [Example 4](https://github.com/calculix/beso/wiki/Example-4:-GUI-in-FreeCAD) where FreeCAD GUI is introduced._
+
 This 2D example demonstrates basic work with the code, especially how to configure basic input parameters, run optimization and display results. For simplicity and low computational costs, only 2D case is modelled and with symmetrical boundary conditions on the left side.
 
 Prerequisites:
